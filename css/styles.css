@@ -1021,7 +1021,7 @@ a.has-play::after {
     gap: 20px;
     margin-bottom: 60px;
     padding-bottom: 40px;
-    border-bottom: 5px solid rgba(var(--fg-rgb), 0.1); 
+    border-bottom: 5px solid rgba(var(--fg-rgb), 0.5); 
     text-align: left;
 }
 
