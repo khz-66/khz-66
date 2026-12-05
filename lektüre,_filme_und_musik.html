@@ -166,6 +166,38 @@ a.avatar-widget-container {
     cursor: pointer;
 }
 
+      .absperrband {
+    position: fixed;   
+    top: 1vh;          
+    left: 0;
+    width: 100%;       
+    height: 5vh;       
+    z-index: 9999;     
+    background: linear-gradient(
+        135deg,
+        #d32f2f, #d32f2f 25%,
+        #ffffff 25%, #ffffff 50%,
+        #d32f2f 50%, #d32f2f 75%,
+        #ffffff 75%, #ffffff 100%
+    );
+    background-size: 70px 70px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bau-text {
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background-color: rgba(0, 0, 0, 0.75); 
+    padding: 2px 15px;
+    border-radius: 4px;
+    font-size: 2vh; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
         
     </style>
 
@@ -184,10 +216,12 @@ a.avatar-widget-container {
 
 
     <div class="container">
+
+        <div class="absperrband">
+        <span class="bau-text">Under Construction</span>
+        </div>
+      
         <h1>Lektüre, Filme und Musik</h1>
-        
-        
-        
         
         <img src="buliwyf.jpeg" alt="Neues Bild" class="content-image" onerror="this.style.display='none';">
         <p class="subtext text-center">Buliwyf aus "Der 13.  Krieger"</p> 
