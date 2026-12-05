@@ -1121,9 +1121,19 @@ a.has-play::after {
 
 /* Buttons für Freischalten, Bestätigen und Wieder-Sperren */
 #openUnlockDialogBtn,
-#submitCodeBtn,
-#lockAgainBtn {
+#submitCodeBtn {
   background-color: var(--accor);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--bradius);
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+#lockAgainBtn {
+  background-color: var(--accbl);
   color: var(--bg);
   border: none;
   border-radius: var(--bradius);
