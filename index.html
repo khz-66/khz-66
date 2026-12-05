@@ -1,48 +1,62 @@
 <!-- Im aktuellen Design -->
 <!-- mit preview -->
+<!-- 
 
 <!DOCTYPE html>
 <html lang="de">
+  
 <head>
   
+  <!-- Weiterleitung von index.html nach index_voll.html
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('weiterleitung') === 'ja') {
       window.location.href = "index_voll.html"; // <-- Für Weiterleitung "?weiterleitung=ja" an die Adresse anhängen
     }
   </script>
+  -->
 
   <script data-goatcounter="https://khz-66.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js">
+    async src="//gc.zgo.at/count.js">
   </script>
 
-  <link rel="stylesheet" href="https://khz-66.github.io/css/styles.css">
+  <link rel="stylesheet" href="https://khz-66.github.io/css/styles.css"> 
+  <!-- <link rel="stylesheet" href="css/styles.css"> -->
   <script src="p5.min.js"></script>
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Homepage khz</title>
 
-  <meta property="og:title" content="Homepage khz">
+  <title>Homepage ㎑</title>
+  
+  <meta property="og:title" content="Homepage khz vollständig">
   <meta property="og:description" content="Die Interessen und Aktivitäten von khz.">
-  <meta property="og:image" content="https://khz-66.github.io/preview_homepage.jpg">
+  <meta property="og:image" content="https://khz-66.github.io/preview_homepage_voll.jpg">
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Homepage khz">
   <meta name="twitter:description" content="Die Interessen und Aktivitäten von khz.">
-  <meta name="twitter:image" content="https://khz-66.github.io/preview_homepage.jpg">
+  <meta name="twitter:image" content="https://khz-66.github.io/preview_homepage_voll.jpg">
 
 </head>
 
 <body>
-  
-  <div class="avatar-widget-container avatar-bottom-left">
-  <!-- <div class="avatar-widget-container avatar-bottom-left" style="display: none;"> -->
+
+  <div class="avatar-widget-container avatar-bottom-left"> 
+
+    <!-- Avatar ausblenden -->
+    <!-- <div class="avatar-widget-container avatar-bottom-left" style="display: none;"> -->
+
+    <!-- Avatar-Link -->
     <!-- <a href="index.html" id="avatar-link" class="avatar-link-wrapper" style="display: block;"> -->
-      <div id="avatar-animation-holder"></div>
+    
+    <div id="avatar-animation-holder"></div>
+    
+    <!-- Avatar-Link Ende -->
     <!-- </a> -->
+    
   </div>
-  
+
   <!--
   <button id="theme-toggle">Modus wechseln</button>
 
@@ -74,9 +88,6 @@
     });
   </script>
   -->
-
-
-  
   
   <div class="container">
     <h1>Guten Tag!</h1>
@@ -84,52 +95,74 @@
     <div class="highlights-box">
       <h5>Highlights:</h5>
       <p style="text-align: right;">
-        <a href="#processing">Processing</a><br>
+        <a href="#memes">Memes</a><br>
         <b>Apps &amp; Tools: </b><a href="#apps">Übersicht</a><br>
-        <!-- <a href="#memes">Memes</a><br> -->
-        <!-- <a href="#papier">Kartonmodellbau</a><br> -->
+        <!-- <a href="#memes">Memes</a> -->
       </p>
     </div>
+
     
-    <div id="puzzle-holder">
-            <script src="puzzle.js"></script>
-        </div>
+
+    <div class="extra-inhalt" hidden>
+      <!-- Button zum erneuten Sperren -->
+      <button type="button" id="lockAgainBtn">Wieder sperren</button>
+    </div>
+    
+    <div class="nur-gesperrt">
+      <div id="puzzle-holder">
+        <script src="puzzle.js"></script>
+      </div>
         
-        <p class="subtext-or">Ich bin grade dabei, mich zu sortieren. Zum puzzeln Kacheln anklicken, für Hilfe Doppelklick ins schwarze Quadrat!</p> 
+      <p class="subtext-or">Ich bin grade dabei, mich zu sortieren. Zum puzzeln Kacheln anklicken, für Hilfe Doppelklick ins schwarze Quadrat!</p> 
          
-    <!--
-    <p><a href="template.html">Template</a></p>
-    -->
-    
-   <!-- 
-    <h2>Ich</h2>
-        
-    <figure class="image-figure">
-      <a href="#" id="openPuzzleBtn">
-        <img src="polas.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
-      </a>
-    </figure>
+      <!-- Link zum Template
+      <p><a href="template.html">Template</a></p>
+      -->
+      
+<!-- Button zum Öffnen des Passwort-Dialogs (nur im gesperrten Zustand sichtbar) -->
+    <button type="button" id="openUnlockDialogBtn">Erweiterte Inhalte</button><br><br>
 
-    <dialog id="puzzleDialog" class="dialog-base dialog-code">
-      <button type="button" class="closeDialogBtn" aria-label="Schließen">&times;</button>
-      <iframe id="puzzleFrame" style="width: 100%; height: calc(100% - 40px); border: none;" title="Puzzle"></iframe>
+    <!-- Eigenes Dialog-Fenster für die Code-Eingabe -->
+    <dialog id="unlockDialog" class="dialog-base">
+      <button type="button" id="closeUnlockDialogBtn" class="closeDialogBtn" aria-label="Schließen">&times;</button>
+      <h3>Erweiterte Inhalte freischalten</h3>
+      <p class="subtext">Zugangscode eingeben:</p>
+      <input type="password" id="dialogCodeInput" autocomplete="off"><br><br>
+      <button type="button" id="submitCodeBtn">Bestätigen</button>
+      <p id="dialogCodeError" class="subtext-or" style="display: none;">Code stimmt nicht.</p>
     </dialog>
+
+    <hr>
+    </div>
+
+    <div class="extra-inhalt" hidden>
+      <h2>Ich</h2>
         
-    <p>Ein abgehalfterter Hilfslehrer.</p>
-    -->
+      <figure class="image-figure">
+        <a href="#" id="openPuzzleBtn">
+          <img src="polas.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
+        </a>
+      </figure>
+
+      <dialog id="puzzleDialog" class="dialog-base dialog-code">
+        <button type="button" class="closeDialogBtn" aria-label="Schließen">&times;</button>
+        <iframe id="puzzleFrame" style="width: 100%; height: calc(100% - 40px); border: none;" title="Puzzle"></iframe>
+      </dialog>
+        
+      <p>Ein abgehalfterter Hilfslehrer.</p>
     
-    <hr class="strich-zentriert">
-
- <h2>
-  <span style="font-size: 0.35em; font-weight: normal; font-family: sans-serif; letter-spacing: 2px; display: block; margin-bottom: 0px;">Fiktive</span>
-  Ahnen&shy;galerie
- </h2>
-
+      <hr>
+    </div>
+        
+    <h2>
+      <span style="font-size: 0.35em; font-weight: normal; font-family: sans-serif; letter-spacing: 2px; display: block; margin-bottom: 0px;">Fiktive</span>
+      Ahnen&shy;galerie
+    </h2>
 
     <div class="image-scroll">
       <figure class="scroll-item">
-      <a href="https://khz-66.github.io/Ahnengallerie/index.html#kara"><img src="kara photo.jpg" alt="Beschreibung 1" style="height: 200px !important; width: auto !important;"></a>
-      <figcaption>Kara Seyed-al-Dar</figcaption>
+        <a href="https://khz-66.github.io/Ahnengallerie/index.html#kara"><img src="kara photo.jpg" alt="Beschreibung 1" style="height: 200px !important; width: auto !important;"></a>
+        <figcaption>Kara Seyed-al-Dar</figcaption>
       </figure>
       <figure class="scroll-item">
         <a href="https://khz-66.github.io/Ahnengallerie/index.html#karol"><img src="karol zubrowsky.png" alt="Beschreibung 2" style="height: 200px !important; width: auto !important;"></a>
@@ -141,9 +174,8 @@
       </figure>
     </div>
     
- <hr class="strich-zentriert">
+    <hr class="strich-zentriert">
 
-    
     <p>
       <a href="https://flickr.com/photos/10824397@N04" target="_blank">Flickr Fotografie</a>
     </p>
@@ -171,47 +203,50 @@
       </a>
     </figure>
     
-    <!--
     <hr class="strich-zentriert">
-    
+      
     <p>
-      <a href="malen_und_zeichnen.html" target="_blank">Malen und Zeichnen</a><br>
+      <a href="malen_und_zeichnen.html">Malen und Zeichnen</a><br>
       Liebhaberei ohne Erfolg, zum Teil wegen Lähmungserscheinungen in meinen Händen.
     </p>
         
     <figure class="image-figure">
-      <a href="malen_und_zeichnen.html" target="_blank"><img src="aquarellmarker.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';"></a>
+      <a href="malen_und_zeichnen.html"><img src="aquarellmarker.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';"></a>
     </figure>
     
     <hr class="strich-zentriert">
-       
+    
     <p id="magie">
       <a href="esoterik_und_magie.html">Esoterik und Magie</a><br>
-      Tarot, Steine und die <span class="bc">Lautformelsprache</span> Ela Vior. In der Tradition von Karl Spiesberger, Franz Bardon und der Magie des frühen 20. Jahrhunderts.
     </p>
-        
-    <figure class="image-figure">
+      
+    <figure class="image-figure tn float-right">
       <a href="esoterik_und_magie.html">
         <img src="electrickery.jpeg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
       </a>
-    </figure>
+    </figure> 
+    
+    <p>  
+      Tarot, Steine und die <span class="bc">Lautformelsprache Ela Vior</span>. In der Tradition von Karl Spiesberger, Franz Bardon und der Magie des frühen 20. Jahrhunderts.
+    </p>
+    
+    <div class="clear-all"></div>
     
     <hr class="strich-zentriert">
-     
+    
     <p>
-      <a href="lektüre,_filme_und_musik.html" target="_blank">Lektüre, Filme und Musik</a><br>
-      Was mir gefällt...
+      <a id="lektüre" href="lektüre,_filme_und_musik.html">Lektüre, Filme und Musik</a><br>
     </p>
-        
-    <figure class="image-figure">
-      <a href="lektüre,_filme_und_musik.html" target="_blank">
+    <figure class="image-figure tn float-left">
+      <a href="lektüre,_filme_und_musik.html">
         <img src="buliwyf.jpeg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
       </a>
     </figure>
-    
-    <hr class="strich-zentriert">
-    -->
-    
+    <p>
+      Was mir gefällt... Science-Fiction, Happy Ends und Zappa.
+    </p>
+    <div class="clear-all"></div>
+        
     <h2>Meine Aktivitäten</h2>
         
     <figure class="image-figure">
@@ -227,8 +262,7 @@
     </p>
     <p>
       Inzwischen mehr virtuell als real, weil meine Feinmotorik beeinträchtigt ist.
-    </p>
-        
+    </p>        
     <h3 id="processing">Processing</h3>
     <p>
       Schönes und unnützes. Ich programmiere hauptsächlich in <a href="https://github.com/Calsign/APDE" target="_blank">
@@ -236,7 +270,7 @@
       dort gibt es einige Einschränkungen, besonders für das lesen und schreiben von Dateien.
     </p>
     <blockquote class="quote-or">
-      &bdquo;;APDE (Android Processing Development Environment) is a Processing IDE for creating and running 
+      &bdquo;APDE (Android Processing Development Environment) is a Processing IDE for creating and running 
       sketches on Android devices. You can download APDE from the releases page.&ldquo;
       <div class="text-right">
         <br>(GitHub)
@@ -246,22 +280,22 @@
       Inzwischen auch ein bisschen p5.js (auch Processing, das im Webbrowser läuft).
       Muss demmächst die "normale" Processing-Programmierung für Android am PC probieren.
     </p>
-   
-    <figure class="image-figure tiny">
-        <img src="strahlenblume.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
-    </figure>
     
+    <figure class="image-figure tiny">
+      <img src="strahlenblume.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
+    </figure>
+
     <p><a href="#" id="openCodeBtn">Strahlenblumen</a>
        - Eine Animation und Übung in objektorientierter Programmierung.
       <a href="https://github.com/khz-66/processing.js?tab=readme-ov-file" target="_blank">(Quelltext)</a></p>
       
-      <hr class="strich-links">
-    
-   <figure class="image-figure tiny">
-        <img src="orbiter.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
+    <hr class="strich-links">
+      
+    <figure class="image-figure tiny">
+      <img src="orbiter.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
     </figure>
- 
-      <p><a href="#" id="openOrbiterBtn">Orbiter</a> - Unter <a href="https://github.com/khz-66/Orbiter-Live-Hintergrund?tab=readme-ov-file" target="_blank">Quelltext</a> 
+
+    <p><a href="#" id="openOrbiterBtn">Orbiter</a> - Unter <a href="https://github.com/khz-66/Orbiter-Live-Hintergrund?tab=readme-ov-file" target="_blank">Quelltext</a> 
       liegt die <a href="https://github.com/khz-66/Orbiter-Live-Hintergrund/blob/main/class_orbiter_demo_random_Orbiters.apk">apk-Installationsdatei</a> für einen Android 
       <span class="bc">Live-Hintergrund</span> der sich installieren lässt, wenn das Handy Live-Hintergründe unterstützt. Vermutlich ein Batteriefresser 😁</p>
     <p class="subtext-or">
@@ -277,7 +311,7 @@
       <a href="https://khz-66.github.io/apps/" target="_blank">khz-66.github.io/apps</a> 
       gebündelt zu finden.  
     </div>
-            <ul>
+    <ul>
       <li><a href="https://khz-66.github.io/apps/#bgremover">BGRemover</a><br>Bildhintergründe entfernen / transparent machen.
       <li><a href="https://khz-66.github.io/apps/#canvas">Canvas</a><br>Leere Bildhintergründe erstellen.
       <li><a href="https://khz-66.github.io/apps/#cropper">Cropper</a><br>Bilder beschneiden.
@@ -291,14 +325,15 @@
       <li><a href="https://khz-66.github.io/apps/#malachim_writer">MalachimWriter</a><br>Die magische "Schrift der Engel".
       <li><a href="https://khz-66.github.io/apps/#sigillplayer">SigilPlayer</a><br>Magische Siegel erzeugen und animieren.
       <li><a href="https://khz-66.github.io/apps/#universaltarot">UniversalTarot</a><br>Tarotkarten ziehen.
-      </ul>
+    </ul>
+
     <figure class="image-figure">
       <img src="20261124_135818.jpg" alt="Übersicht der Bild-Tools" loading="lazy" onerror="this.style.display='none';">
     </figure>
-     
+        
     <dialog id="codeDialog" class="dialog-base dialog-code">
-        <button type="button" id="closeCodeBtn" class="closeDialogBtn">&times;</button>
-        <iframe id="strahlenblumeFrame" style="width: 100%; height: calc(100% - 40px); border: none;" title="Strahlenblumen"></iframe>
+      <button type="button" id="closeCodeBtn" class="closeDialogBtn">&times;</button>
+      <iframe id="strahlenblumeFrame" style="width: 100%; height: calc(100% - 40px); border: none;" title="Strahlenblumen"></iframe>
     </dialog>
 
     <dialog id="orbiterDialog" class="dialog-base dialog-code">
@@ -308,7 +343,7 @@
 
     <h3>Modellbau</h3>
     <p>
-      <a id="papier" href="papier.html">Papier- und Kartonmodellbau</a><br>
+      <a id="papier" href="papier.html">Kartonmodellbau</a><br>
       Ein paar interessante, schöne und ausgefallene Vorlagen.
     </p>
         
@@ -317,13 +352,12 @@
         <img src="impossible.jpg" alt="Neues Bild" loading="lazy" onerror="this.style.display='none';">
       </a>
     </figure>
-    
-    <!-- 
+     
     <hr class="strich-zentriert">
     
     <p>
-      <a href="plastikmodellbau.html">Plastikmodellbau</a><br>
-        Airfix, Revell usw., wie früher.
+      <a id="plastik" href="plastikmodellbau.html">Plastikmodellbau</a><br>
+      Airfix, Revell usw., wie früher.
     </p>
     
     <figure class="image-figure">   
@@ -332,8 +366,6 @@
       </a>
     </figure>
     
-    <hr class="strich-zentriert"> 
-    --> 
     <h3 id="memes">Webgrafik, Memes u.&nbsp;ä.</h3>
     
     <p>
@@ -391,20 +423,14 @@
 
     <br>
     <a href="https://www.buymeacoffee.com/khz66" target="_blank">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffae00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black"
-         alt="Buy Me A Coffee">
+      <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffae00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black"
+           alt="Buy Me A Coffee">
     </a>
     <br>
 
     <hr>
         
-    <p class="subtext-or text-center">
-      Sommer 2026<br><br>
-    </p>
-    
-
-    
-    
+    <p class="subtext-or text-center">Sommer 2026</p>
     <div class="header-footer"></div>
   </div>
 
@@ -442,7 +468,7 @@
       let nextBlinkFrame = 200;     
 
       p.preload = () => {
-        img = p.loadImage('me.jpg'); 
+        img = p.loadImage('mered.jpg'); 
       };
 
       p.setup = () => {
@@ -573,39 +599,155 @@
             });
         });
     });
-    
-    
 
-function syncPuzzleTheme() {
-    const iframe = document.querySelector("#puzzleDialog iframe");
-    if (!iframe) return;
+    function syncPuzzleTheme() {
+        const iframe = document.querySelector("#puzzleDialog iframe");
+        if (!iframe) return;
 
-    iframe.addEventListener("load", () => {
-        const mainRoot = document.documentElement;
-        const mainBody = document.body;
+        iframe.addEventListener("load", () => {
+            const mainRoot = document.documentElement;
+            const mainBody = document.body;
 
-        const iframeDoc = iframe.contentDocument;
-        const iframeRoot = iframeDoc.documentElement;
-        const iframeBody = iframeDoc.body;
+            const iframeDoc = iframe.contentDocument;
+            const iframeRoot = iframeDoc.documentElement;
+            const iframeBody = iframeDoc.body;
 
-        // 1. CSS-Variablen kopieren
-        const styles = getComputedStyle(mainRoot);
-        for (let i = 0; i < styles.length; i++) {
-            const prop = styles[i];
-            if (prop.startsWith("--")) {
-                iframeRoot.style.setProperty(prop, styles.getPropertyValue(prop));
+            // 1. CSS-Variablen kopieren
+            const styles = getComputedStyle(mainRoot);
+            for (let i = 0; i < styles.length; i++) {
+                const prop = styles[i];
+                if (prop.startsWith("--")) {
+                    iframeRoot.style.setProperty(prop, styles.getPropertyValue(prop));
+                }
             }
-        }
 
-        // 2. Theme-Klasse vom BODY spiegeln (WICHTIG!)
-        iframeBody.className = mainBody.className;
-    });
-}
+            // 2. Theme-Klasse vom BODY spiegeln (WICHTIG!)
+            iframeBody.className = mainBody.className;
+        });
+    }
 
-syncPuzzleTheme();
-document.addEventListener("themeChanged", syncPuzzleTheme);
-
-    
+    syncPuzzleTheme();
+    document.addEventListener("themeChanged", syncPuzzleTheme);
   </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const GEHEIMES_WORT = "sesam";
+      const STORAGE_KEY = "khz_extra_unlocked";
+      const URL_PARAM_NAME = "code";
+
+      const TITLE_LOCKED = "Homepage ㎑";
+      const TITLE_UNLOCKED = "Homepage ㎑ erweitert";
+    
+      const openBtn = document.getElementById("openUnlockDialogBtn");
+      const closeBtn = document.getElementById("closeUnlockDialogBtn");
+      const lockAgainBtn = document.getElementById("lockAgainBtn");
+      const dialog = document.getElementById("unlockDialog");
+      const input = document.getElementById("dialogCodeInput");
+      const submitBtn = document.getElementById("submitCodeBtn");
+      const errorMsg = document.getElementById("dialogCodeError");
+      const extraContents = document.querySelectorAll(".extra-inhalt");
+      const lockedOnlyItems = document.querySelectorAll(".nur-gesperrt");
+
+      function applyUnlockedState() {
+        document.title = TITLE_UNLOCKED;
+        extraContents.forEach((el) => {
+          el.hidden = false;
+        });
+        if (openBtn) openBtn.style.display = "none";
+        lockedOnlyItems.forEach((el) => {
+          el.hidden = true;
+        });
+        if (dialog && dialog.open) dialog.close();
+      }
+
+      function applyLockedState() {
+        document.title = TITLE_LOCKED;
+        extraContents.forEach((el) => {
+          el.hidden = true;
+        });
+        if (openBtn) openBtn.style.display = "";
+        lockedOnlyItems.forEach((el) => {
+          el.hidden = false;
+        });
+      }
+
+      function unlockContent(saveSession = true) {
+        if (saveSession) sessionStorage.setItem(STORAGE_KEY, "true");
+        applyUnlockedState();
+      }
+
+      function lockContent() {
+        sessionStorage.removeItem(STORAGE_KEY);
+        applyLockedState();
+
+        // Falls per ?code=... geöffnet wurde, Parameter aus der Adresszeile entfernen,
+        // damit nach einem Reload nicht sofort wieder entsperrt wird
+        const url = new URL(window.location.href);
+        if (url.searchParams.has(URL_PARAM_NAME)) {
+          url.searchParams.delete(URL_PARAM_NAME);
+          window.history.replaceState({}, "", url.toString());
+        }
+      }
+
+      function checkInputCode() {
+        if (!input) return;
+        if (input.value === GEHEIMES_WORT) {
+          if (errorMsg) errorMsg.style.display = "none";
+          unlockContent(true);
+        } else if (errorMsg) {
+          errorMsg.style.display = "block";
+        }
+      }
+
+      // 1. Prüfung beim Laden: Session oder URL-Parameter (?code=...)
+      const params = new URLSearchParams(window.location.search);
+      const paramCode = params.get(URL_PARAM_NAME);
+
+      if (sessionStorage.getItem(STORAGE_KEY) === "true" || paramCode === GEHEIMES_WORT) {
+        unlockContent(true);
+      } else {
+        applyLockedState();
+      }
+
+      // 2. Dialog öffnen, schließen, absenden & erneut sperren
+      if (openBtn && dialog) {
+        openBtn.addEventListener("click", () => {
+          if (errorMsg) errorMsg.style.display = "none";
+          if (input) input.value = "";
+          dialog.showModal();
+          if (input) input.focus();
+        });
+      }
+
+      if (closeBtn && dialog) {
+        closeBtn.addEventListener("click", () => dialog.close());
+      }
+
+      if (dialog) {
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", checkInputCode);
+      }
+
+      if (input) {
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkInputCode();
+          }
+        });
+      }
+
+      if (lockAgainBtn) {
+        lockAgainBtn.addEventListener("click", lockContent);
+      }
+    });
+  </script>
+
 </body>
 </html>
