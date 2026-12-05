@@ -1119,6 +1119,33 @@ a.has-play::after {
   z-index: 10;
 }
 
+/* Buttons für Freischalten, Bestätigen und Wieder-Sperren */
+#openUnlockDialogBtn,
+#submitCodeBtn,
+#lockAgainBtn {
+  background-color: var(--accor);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--bradius);
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+#openUnlockDialogBtn:hover,
+#submitCodeBtn:hover,
+#lockAgainBtn:hover {
+  filter: brightness(1.08);
+}
+
+#openUnlockDialogBtn:active,
+#submitCodeBtn:active,
+#lockAgainBtn:active {
+  transform: scale(0.98);
+}
+
+
 .avatar-top-right {
   position: fixed;
   top: 20px;
