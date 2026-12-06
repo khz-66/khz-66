@@ -309,6 +309,11 @@ p {
   color: var(--accbl);
 }
 
+.oc {
+  font-weight: bold;
+  color: var(--accor);
+}
+
 mark {
   background-color: var(--accmark); 
   color: var(--fg);                 
