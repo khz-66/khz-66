@@ -491,6 +491,12 @@ hr {
   text-decoration: none;
 }
 
+.highlights-box .extra-inhalt p {
+  margin-top: -12px;
+  margin-bottom: 0;
+  text-align: right;
+}
+
 
 .table-responsive {
   width: 100%;
