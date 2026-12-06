@@ -288,17 +288,30 @@ p {
   letter-spacing: 1px;
   color: var(--accor);
 }
+
+.subtext-or mark {
+  color: inherit;
+}
         
 .subtext-bl {
   font-size: 1rem;
   font-style: italic;
   letter-spacing: 1px;
   color: var(--accbl); 
-}     
-        
+}  
+
+ .subtext-bl mark {
+  color: inherit;
+}
+      
 .bc {
   font-weight: bold;
   color: var(--accbl);
+}
+
+.oc {
+  font-weight: bold;
+  color: var(--accor);
 }
 
 mark {
@@ -483,6 +496,12 @@ hr {
   text-decoration: none;
 }
 
+.highlights-box .extra-inhalt p {
+  margin-top: 0px;
+  margin-bottom: 0;
+  text-align: right;
+}
+
 
 .table-responsive {
   width: 100%;
@@ -495,7 +514,38 @@ table {
   max-width: 100%;
   width: 100%;
   table-layout: auto; /* Verhindert, dass Zellen unendlich breit werden */
+  border-collapse: collapse; /* Sorgt dafür, dass die Linien sauber geschlossen sind */
 }
+
+/* Linien zwischen den Zeilen */
+table tr {
+  border-bottom: 1px solid var(--accor);
+}
+
+/* Optional: Verhindert eine doppelte Linie ganz unten am Tabellenende */
+table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Optional: Falls du den Tabellenkopf (th) optisch etwas dicker trennen willst */
+table th {
+  border-bottom: 2px solid var(--accor);
+  padding-bottom: 8px;
+}
+
+/* Sorgt für etwas Abstand zum Text, damit die Linien nicht kleben */
+table td, table th {
+  padding: 10px 12px;
+}
+
+.table-bc td:first-child {
+  /* Hier kopierst du die Eigenschaften deiner .bc-Klasse hinein */
+  font-weight: bold;
+  color: var(--accbl); 
+  
+  /* Falls .bc noch mehr macht (z.B. Farbe), fügst du das hier ebenfalls ein */
+}
+
 
 
 
@@ -549,6 +599,13 @@ table {
   max-width: 1000px; 
   margin: 20px auto; 
   padding: 0 16px;
+}
+
+.no-break {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
 }
 
 .image-item {
@@ -983,7 +1040,7 @@ a.has-play::after {
     gap: 20px;
     margin-bottom: 60px;
     padding-bottom: 40px;
-    border-bottom: 1px solid rgba(var(--fg-rgb), 0.1); 
+    border-bottom: 5px solid rgba(var(--fg-rgb), 0.5); 
     text-align: left;
 }
 
@@ -1024,6 +1081,14 @@ a.has-play::after {
     margin-bottom: 10px;
     hyphens: auto;
     -webkit-hyphens: auto;
+}
+
+.item-details p.subtext-or {
+  color: var(--accor);
+}
+
+.item-details p.subtext-bl {
+  color: var(--accbl);
 }
 
 .item-details .image-scroll img {
@@ -1081,6 +1146,43 @@ a.has-play::after {
   z-index: 10;
 }
 
+/* Buttons für Freischalten, Bestätigen und Wieder-Sperren */
+#openUnlockDialogBtn,
+#submitCodeBtn {
+  background-color: var(--accor);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--bradius);
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+#lockAgainBtn {
+  background-color: var(--accbl);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--bradius);
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+#openUnlockDialogBtn:hover,
+#submitCodeBtn:hover,
+#lockAgainBtn:hover {
+  filter: brightness(1.08);
+}
+
+#openUnlockDialogBtn:active,
+#submitCodeBtn:active,
+#lockAgainBtn:active {
+  transform: scale(0.98);
+}
+
+
 .avatar-top-right {
   position: fixed;
   top: 20px;
@@ -1092,13 +1194,13 @@ a.has-play::after {
   bottom: 20px;
   left: 20px;
 }
-
 #avatar-animation-holder canvas {
-  width: 100% !important;
-  height: 100% !important;
+  display: block;
+  width: 120px !important;
+  height: 120px !important;
+  border: none !important;
   border-radius: 50%;
-  border: 5px solid #5A6E8F !important; 
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+  margin: 0;
 }
 
 
