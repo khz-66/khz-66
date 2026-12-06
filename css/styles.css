@@ -1064,6 +1064,14 @@ a.has-play::after {
     -webkit-hyphens: auto;
 }
 
+.item-details p.subtext-or {
+  color: var(--accor);
+}
+
+.item-details p.subtext-bl {
+  color: var(--accbl);
+}
+
 .item-details .image-scroll img {
     border: 2px solid var(--accor);
     height: 200px;
