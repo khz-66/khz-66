@@ -288,14 +288,22 @@ p {
   letter-spacing: 1px;
   color: var(--accor);
 }
+
+.subtext-or mark {
+  color: inherit;
+}
         
 .subtext-bl {
   font-size: 1rem;
   font-style: italic;
   letter-spacing: 1px;
   color: var(--accbl); 
-}     
-        
+}  
+
+ .subtext-bl mark {
+  color: inherit;
+}
+      
 .bc {
   font-weight: bold;
   color: var(--accbl);
