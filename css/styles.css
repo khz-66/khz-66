@@ -280,6 +280,7 @@ p {
   font-style: italic;
   letter-spacing: 1px;
   color: currentColor;
+  text-align: left;
 }
        
 .subtext-or {
@@ -287,6 +288,7 @@ p {
   font-style: italic;
   letter-spacing: 1px;
   color: var(--accor);
+  text-align: left;
 }
 
 .subtext-or mark {
@@ -298,6 +300,7 @@ p {
   font-style: italic;
   letter-spacing: 1px;
   color: var(--accbl); 
+  text-align: left;
 }  
 
  .subtext-bl mark {
