@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://khz-66.github.io/css/styles.css">
   <title>Wortbildung in Ela Vior</title>
   <script src="p5.min.js"></script>
   
@@ -64,7 +64,7 @@
 
 
 
-<h3 id="begriffserklärung">Begriffserklärung Prinzip, Qualität und Essenz</h2>
+<h3 id="begriffserklärung">Begriffserklärung Prinzip, Qualität und Essenz</h3>
 
 <p class="subtext">
   <strong class="bc">-a:</strong> Prinzip. Das abstrakte, archetypische Urbild.
@@ -128,7 +128,7 @@
    </table> </div>  
 <h2 id="ausführliche-beispiele">Ausführliche Beispiele für die rituelle Wort&shy;bild&shy;ung</h2>
 
-<h3 id="beispiel-1-lun-mond-intuition">Beispiel 1: Lun (Mond, Intuition)</h2>
+<h3 id="beispiel-1-lun-mond-intuition">Beispiel 1: Lun (Mond, Intuition)</h3>
 <table>
   <thead>
     <tr>
@@ -156,13 +156,13 @@
   </tbody>
 </table>
 
-<h4 id="beispiel-im-ritual">Beispiel im Ritual:</h3>
+<h4 id="beispiel-im-ritual">Beispiel im Ritual:</h4>
 <p><strong class="bc">Luna</strong> lädt das kosmische Prinzip des Wandels ein.</p>
 <p><strong class="bc">Lunar</strong> bezeichnet die astrale Ebene.</p>
 <p><strong class="bc">Lunem</strong> beschreibt etwas fließendes.</p>
 <p><strong class="bc">Lunan</strong> kann ein spirituelles Gegenüber sein: Ein Hüter, ein Deva.</p>
 
-<h3 id="beispiel-2--vior-lebensfluss-pflanzensaft">Beispiel 2 : Vior (Lebensfluss, Pflanzensaft)</h2>
+<h3 id="beispiel-2--vior-lebensfluss-pflanzensaft">Beispiel 2 : Vior (Lebensfluss, Pflanzensaft)</h3>
 <div class="table-responsive">   <table>
 <thead>
 <tr><th style="text-align: left; vertical-align: top;">Wortform</th><th style="text-align: left; vertical-align: top;">Bedeutung</th></tr>
@@ -174,13 +174,13 @@
 <tr><td style="text-align: left; vertical-align: top;">Viorán (Wesen)</td><td style="text-align: left; vertical-align: top;">Die verkörperte Lebensenergie, "Lebensvogel", Drache.</td></tr>
 </tbody>
   </table> </div> 
-<h4 id="beispiel-im-ritual-1">Beispiel im Ritual:</h3>
+<h4 id="beispiel-im-ritual-1">Beispiel im Ritual:</h4>
 <p><strong class="bc">Viora</strong> ruft die Lebenskraft, die ein Wesen erfüllt.</p>
 <p><strong class="bc">Viorar</strong> beschreibt eine bestimmte Qualität eines Wesens oder Ortes.</p>
 <p><strong class="bc">Viem</strong> ist das lebendig-sein als Grundeigenschaft eines Wesens.</p>
 <p><strong class="bc">Viorán</strong> ist die personifizierte Lebenskraft.</p>
 
-<h3 id="beispiel-3-asch-kreis-schutz-harmonie">Beispiel 3.: Asch (Kreis, Schutz, Harmonie)</h2>
+<h3 id="beispiel-3-asch-kreis-schutz-harmonie">Beispiel 3.: Asch (Kreis, Schutz, Harmonie)</h3>
 <div class="table-responsive">   <table>
 <thead>
 <tr><th style="text-align: left; vertical-align: top;">Wortform</th><th style="text-align: left; vertical-align: top;">Bedeutung</th></tr>
@@ -192,18 +192,20 @@
 <tr><td style="text-align: left; vertical-align: top;">Aschan (Wesen)</td><td style="text-align: left; vertical-align: top;">Schützende Wesenheit.</td></tr>
 </tbody>
   </table> </div> 
-<h4 id="beispiel-im-ritual-2">Beispiel im Ritual:</h3>
+<h4 id="beispiel-im-ritual-2">Beispiel im Ritual:</h4>
 <p><strong class="bc">Ascha</strong> schließt den Kreis im Ritual.</p>
 <p><strong class="bc">Aschar</strong> ist die schützende Eigenschaft z.B. eines Talismans.</p>
 <p><strong class="bc">Aschem</strong> ist z.B. der Zustand im Kreis.</p>
 <p><strong class="bc">Aschan</strong> ruft eine Wesenheit des Schutzes herbei.</p>
 
- <hr> 
-    
-    <p class="subtext-or text-center">Sommer 2026</p>
-    <div class="header-footer"></div>
-  
+<p>Siehe auch: Lautformelsprache <a href="ela_vior.html">Ela Vior</a>, <a href="ela_vior_vokabular.html">Vokabular</a> in Ela Vior.</p>
 
+<hr>
+
+<p class="subtext-or text-center">Dezember 2026</p>
+<div class="header-footer"></div>
+
+</div>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -224,50 +226,73 @@
       }
     });
 
-  
-  
-// P5.js Avatar Sketch Logic
+    // Schalter für leichten Wechsel: true = Frosch-Grafik, false = ursprüngliche Avatar-Animation
+    const USE_FROG_AVATAR = true;
+    const FROG_IMAGE_SRC = 'frog_glow_transp.png';
+
     const avatarSketch = (p) => {
       let img;
+      let frogImg;
       let blinkTimer = 0;
-      let pauseTimer = 0;       
+      let pauseTimer = 0;
       let isBlinking = false;
-      let doubleBlinkQueue = false; 
-      let nextBlinkFrame = 200;     
+      let doubleBlinkQueue = false;
+      let nextBlinkFrame = 200;
 
       p.preload = () => {
-        img = p.loadImage('him.jpg'); 
+        if (USE_FROG_AVATAR) {
+          frogImg = p.loadImage(FROG_IMAGE_SRC);
+        } else {
+          img = p.loadImage('him.jpg');
+        }
       };
 
       p.setup = () => {
         let canvas = p.createCanvas(350, 350);
         canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
       };
 
       p.draw = () => {
         p.clear();
+
+        if (USE_FROG_AVATAR) {
+          if (!frogImg) return;
+
+          // Sanftes Leuchten/Pulsieren (optional, leicht reversibel)
+          let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+          let w = p.width * pulse;
+          let h = p.height * pulse;
+          let x = (p.width - w) / 2;
+          let y = (p.height - h) / 2;
+
+          p.image(frogImg, x, y, w, h);
+          return;
+        }
+
+        // --- Ursprüngliche Animation (unverändert erhalten) ---
         p.image(img, 0, 0, p.width, p.height);
 
         if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
           isBlinking = true;
-          blinkTimer = 10; 
-          doubleBlinkQueue = p.random(1) < 0.1; 
+          blinkTimer = 10;
+          doubleBlinkQueue = p.random(1) < 0.1;
           nextBlinkFrame = p.frameCount + p.floor(p.random(200, 250));
         }
 
         if (isBlinking) {
           blinkEyes();
           blinkTimer--;
-          
+
           if (blinkTimer <= 0) {
             isBlinking = false;
             if (doubleBlinkQueue) {
-              doubleBlinkQueue = false; 
-              pauseTimer = 6; 
+              doubleBlinkQueue = false;
+              pauseTimer = 6;
             }
           }
         }
-        
+
         if (pauseTimer > 0) {
           pauseTimer--;
           if (pauseTimer === 0) {
@@ -275,34 +300,32 @@
             blinkTimer = 10;
           }
         }
-           
-        p.stroke(0);          
-        p.strokeWeight(6);    
-        p.fill(183, 189, 189);          
+
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
         p.ellipse(175, 185, 170, 120);
       };
 
       function blinkEyes() {
-        p.push(); 
-        p.stroke(0);          
-        p.strokeWeight(6);    
-        p.fill(183, 189, 189);          
+        p.push();
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
 
-        p.ellipse(135, 115, 70, 70); 
-        p.ellipse(205, 115, 75, 75); 
+        p.ellipse(135, 115, 70, 70);
+        p.ellipse(205, 115, 75, 75);
 
         p.strokeWeight(5);
-        p.line(130, 115, 174, 115); 
-        p.line(176, 115, 220, 115); 
+        p.line(130, 115, 174, 115);
+        p.line(176, 115, 220, 115);
 
-        p.pop(); 
+        p.pop();
       }
     };
 
     new p5(avatarSketch);
 </script>
-
-
 
 </body>
 </html>

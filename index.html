@@ -48,18 +48,10 @@
 <body>
 
   <div class="avatar-widget-container avatar-bottom-left"> 
-
-    <!-- Avatar ausblenden -->
-    <!-- <div class="avatar-widget-container avatar-bottom-left" style="display: none;"> -->
-
-    <!-- Avatar-Link -->
-    <a href="index.html#top" id="avatar-link" class="avatar-link-wrapper" style="display: block;"> 
-    
-    <div id="avatar-animation-holder"></div>
-    
-    <!-- Avatar-Link Ende -->
+  <!-- <div class="avatar-widget-container avatar-bottom-left" style="display: none;"> -->
+    <a href="https://khz-66.github.io/?code=sesam" id="avatar-link" class="avatar-link-wrapper" style="display: block;">
+      <div id="avatar-animation-holder"></div>
     </a>
-    
   </div>
 
   <!--
@@ -333,7 +325,7 @@
     </dialog>
 
     <dialog id="orbiterDialog" class="dialog-base dialog-code">
-      <button type="button" class="closeDialogBtn">&times;</button>
+      <button type="button" id="closeOrbiterBtn" class="closeDialogBtn">&times;</button>
       <iframe id="orbiterFrame" style="width: 100%; height: calc(100% - 40px); border: none;" title="Orbiter"></iframe>
     </dialog>
 
@@ -469,67 +461,95 @@
     // Session- & Avatar-Link Logik
     // ----------------------------------------------------------------------
     document.addEventListener("DOMContentLoaded", () => {
-      const avatarLink = document.getElementById('avatar-link');
-    
-      if (avatarLink) {
-        const urlParams = new URLSearchParams(window.location.search);
-        const hatWeiterleitungParam = urlParams.get('weiterleitung') === 'ja';
-        const kamDirektVonIndexVoll = document.referrer.includes('index_voll.html');
+        const avatarLink = document.getElementById('avatar-link');
+        
+        if (avatarLink) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hatWeiterleitungParam = urlParams.get('weiterleitung') === 'ja';
+            const kamDirektVonIndexVoll = document.referrer.includes('index_voll.html');
 
-        if (hatWeiterleitungParam || kamDirektVonIndexVoll) {
-            sessionStorage.setItem('kommtVonIndexVoll', 'true');
-        }
+            if (hatWeiterleitungParam || kamDirektVonIndexVoll) {
+                sessionStorage.setItem('kommtVonIndexVoll', 'true');
+            }
 
-        if (sessionStorage.getItem('kommtVonIndexVoll') === 'true') {
-            avatarLink.href = "index_voll.html";
+            const istAktiviertFuerSession = sessionStorage.getItem('kommtVonIndexVoll') === 'true';
+
+            if (istAktiviertFuerSession) {
+                avatarLink.href = "index_voll.html";
+            }
         }
-      }
     });
 
     // ----------------------------------------------------------------------
     // P5.js Avatar Sketch
     // ----------------------------------------------------------------------
+    // Schalter für leichten Wechsel: true = Frosch-Grafik, false = ursprüngliche Avatar-Animation
+    const USE_FROG_AVATAR = true;
+    const FROG_IMAGE_SRC = 'frog_accor_transp.png';
+
     const avatarSketch = (p) => {
       let img;
+      let frogImg;
       let blinkTimer = 0;
-      let pauseTimer = 0;       
+      let pauseTimer = 0;
       let isBlinking = false;
-      let doubleBlinkQueue = false; 
-      let nextBlinkFrame = 200;     
+      let doubleBlinkQueue = false;
+      let nextBlinkFrame = 200;
 
       p.preload = () => {
-        img = p.loadImage('mered.jpg'); 
+        if (USE_FROG_AVATAR) {
+          frogImg = p.loadImage(FROG_IMAGE_SRC);
+        } else {
+          img = p.loadImage('me.jpg');
+        }
       };
 
       p.setup = () => {
         let canvas = p.createCanvas(350, 350);
         canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
       };
 
       p.draw = () => {
         p.clear();
+
+        if (USE_FROG_AVATAR) {
+          if (!frogImg) return;
+
+          // Sanftes Leuchten/Pulsieren (optional, leicht reversibel)
+          let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+          let w = p.width * pulse;
+          let h = p.height * pulse;
+          let x = (p.width - w) / 2;
+          let y = (p.height - h) / 2;
+
+          p.image(frogImg, x, y, w, h);
+          return;
+        }
+
+        // --- Ursprüngliche Animation (unverändert erhalten) ---
         p.image(img, 0, 0, p.width, p.height);
 
         if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
           isBlinking = true;
-          blinkTimer = 10; 
-          doubleBlinkQueue = p.random(1) < 0.1; 
+          blinkTimer = 10;
+          doubleBlinkQueue = p.random(1) < 0.1;
           nextBlinkFrame = p.frameCount + p.floor(p.random(200, 250));
         }
 
         if (isBlinking) {
           blinkEyes();
           blinkTimer--;
-          
+
           if (blinkTimer <= 0) {
             isBlinking = false;
             if (doubleBlinkQueue) {
-              doubleBlinkQueue = false; 
-              pauseTimer = 6; 
+              doubleBlinkQueue = false;
+              pauseTimer = 6;
             }
           }
         }
-        
+
         if (pauseTimer > 0) {
           pauseTimer--;
           if (pauseTimer === 0) {
@@ -537,26 +557,27 @@
             blinkTimer = 10;
           }
         }
-           
-        p.stroke(0);          
-        p.strokeWeight(6);    
-        p.fill(183, 189, 189);          
+
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
         p.ellipse(175, 185, 170, 120);
       };
 
       function blinkEyes() {
-        p.push(); 
-        p.stroke(0);          
-        p.strokeWeight(6);    
-        p.fill(183, 189, 189);          
+        p.push();
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
 
-        p.ellipse(135, 115, 70, 70); 
-        p.ellipse(205, 115, 75, 75); 
+        p.ellipse(135, 115, 70, 70);
+        p.ellipse(205, 115, 75, 75);
 
         p.strokeWeight(5);
-        p.line(130, 115, 174, 115); 
-        p.line(176, 115, 220, 115); 
-        p.pop(); 
+        p.line(130, 115, 174, 115);
+        p.line(176, 115, 220, 115);
+
+        p.pop();
       }
     };
 
