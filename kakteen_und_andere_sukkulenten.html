@@ -11,9 +11,9 @@
 <body>
 
   <div class="avatar-widget-container avatar-bottom-left">
-    <a href="index.html#kakteen" id="avatar-link" class="avatar-link-wrapper" style="display: block;">
+    <a href="index.html#kakteen" id="avatar-link" class="avatar-link-wrapper" style="display: block;"> 
       <div id="avatar-animation-holder"></div>
-    </a>
+    </a> 
   </div>
 
   <button id="theme-toggle">Modus wechseln</button>
@@ -711,6 +711,9 @@
   </div>
     
   <script>
+    // ----------------------------------------------------------------------
+    // Session- & Avatar-Link Logik
+    // ----------------------------------------------------------------------
     document.addEventListener("DOMContentLoaded", () => {
         const avatarLink = document.getElementById('avatar-link');
         if (avatarLink) {
@@ -728,8 +731,16 @@
         }
     });
 
+    // ----------------------------------------------------------------------
+    // P5.js Avatar Sketch
+    // ----------------------------------------------------------------------
+    // Schalter für leichten Wechsel: true = Frosch-Grafik, false = ursprüngliche Avatar-Animation
+    const USE_FROG_AVATAR = true;
+    const FROG_IMAGE_SRC = 'frog_accor_transp.png';
+
     const avatarSketch = (p) => {
         let img;
+        let frogImg;
         let blinkTimer = 0;
         let pauseTimer = 0;       
         let isBlinking = false;
@@ -737,16 +748,37 @@
         let nextBlinkFrame = 200;     
 
         p.preload = () => {
-            img = p.loadImage('me.jpg'); 
+            if (USE_FROG_AVATAR) {
+                frogImg = p.loadImage(FROG_IMAGE_SRC);
+            } else {
+                img = p.loadImage('me.jpg');
+            }
         };
 
         p.setup = () => {
             let canvas = p.createCanvas(350, 350);
             canvas.parent('avatar-animation-holder');
+            p.imageMode(p.CORNER);
         };
 
         p.draw = () => {
             p.clear();
+
+            if (USE_FROG_AVATAR) {
+                if (!frogImg) return;
+
+                // Sanftes Leuchten/Pulsieren (optional, leicht reversibel)
+                let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+                let w = p.width * pulse;
+                let h = p.height * pulse;
+                let x = (p.width - w) / 2;
+                let y = (p.height - h) / 2;
+
+                p.image(frogImg, x, y, w, h);
+                return;
+            }
+
+            // --- Ursprüngliche Animation (unverändert erhalten) ---
             p.image(img, 0, 0, p.width, p.height);
 
             if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
