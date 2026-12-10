@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html class="light" lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHZ Formatierungsleitfaden</title>
+  <link rel="stylesheet" href="https://khz-66.github.io/css/styles.css">
+  <!-- <link rel="stylesheet" href="/css/styles.css"> -->
+  <script src="p5.min.js"></script>
+</head>
+<body>
+
+  <div class="avatar-widget-container avatar-bottom-left">
+    <a href="https://khz-66.github.io/" id="avatar-link" class="avatar-link-wrapper" style="display: block;">
+      <div id="avatar-animation-holder"></div>
+    </a>
+  </div>
+
+
+
+  
+  <div class="container">
+
+      <div class="absperrband">
+      <span class="bau-text">Referenzdokument</span>
+      </div>
+
+    <h1>KHZ-Webseiten-Formatierungsleitfaden</h1>
+
+    <div class="highlights-box">
+      <h5>Inhalt</h5>
+      <p>
+        <a href="#texte">Texte</a> |
+        <a href="#bilder">Bilder</a> |
+        <a href="#dialoge">Dialoge</a> |
+        <a href="#katalog">Katalog</a> |
+        <a href="#theme">Themes</a>
+      </p>
+    </div>
+
+    <h2>Grundstruktur</h2>
+    <pre><code>&lt;html class="light"&gt;
+&lt;head&gt;
+  styles.css
+  p5.min.js
+&lt;/head&gt;
+&lt;body&gt;
+  avatar
+  theme-toggle
+  container
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+    <hr>
+
+    <h2 id="texte">Textformate</h2>
+
+    <h3>Überschriften</h3>
+    <pre><code>
+&lt;h1&gt;Seitentitel&lt;/h1&gt;
+&lt;h2&gt;Abschnitt&lt;/h2&gt;
+&lt;h3&gt;Unterabschnitt&lt;/h3&gt;
+&lt;h5&gt;Highlight-Titel&lt;/h5&gt;
+</code></pre>
+
+    <h3>Standardtext</h3>
+    <pre><code>&lt;p&gt;Text&lt;/p&gt;</code></pre>
+
+    <h3>Hervorhebungen</h3>
+    <pre><code>
+&lt;mark&gt;Markierung&lt;/mark&gt;
+&lt;span class="bc"&gt;Farbmarkierung&lt;/span&gt;
+</code></pre>
+
+    <h3>Kommentartexte</h3>
+    <pre><code>
+&lt;p class="subtext-bl"&gt;Blaue Notiz&lt;/p&gt;
+&lt;p class="subtext-bl bullet"&gt;Blaue Notiz mit Punkt&lt;/p&gt;
+
+&lt;p class="subtext-or"&gt;Orange Notiz&lt;/p&gt;
+&lt;p class="subtext-or bullet"&gt;Orange Notiz mit Punkt&lt;/p&gt;
+
+&lt;p class="subtext-or text-center"&gt;
+Zentrierte Notiz
+&lt;/p&gt;
+</code></pre>
+
+    <h3>Infokästen</h3>
+    <pre><code>
+&lt;div class="kastentext box-bl"&gt;Blauer Kasten&lt;/div&gt;
+
+&lt;div class="kastentext box-or"&gt;Oranger Kasten&lt;/div&gt;
+</code></pre>
+
+    <hr class="strich-links">
+
+    <h2 id="bilder">Bildformate</h2>
+
+    <h3>Einzelbilder</h3>
+    <pre><code>
+image-figure
+image-figure small
+image-figure tiny
+image-figure bordered
+image-figure img-sharp
+image-figure has-play
+</code></pre>
+
+    <h3>Positionierung</h3>
+    <pre><code>
+image-figure float-left
+image-figure float-right
+image-figure tn float-right
+image-figure tn float-left bordered
+</code></pre>
+
+    <h3>Float zurücksetzen</h3>
+    <pre><code>
+&lt;div class="clear-all"&gt;&lt;/div&gt;
+</code></pre>
+
+    <h3>Bildreihen</h3>
+    <pre><code>
+&lt;div class="image-row"&gt;
+&lt;div class="image-row all-bordered"&gt;
+
+&lt;figure class="image-item"&gt;
+&lt;figure class="image-item noborder"&gt;
+&lt;figure class="image-item has-play"&gt;
+</code></pre>
+
+    <h3>Scroll-Galerien</h3>
+    <pre><code>
+&lt;div class="image-scroll"&gt;
+&lt;div class="image-scroll all-bordered"&gt;
+
+&lt;figure class="scroll-item"&gt;
+&lt;figure class="scroll-item noborder"&gt;
+&lt;figure class="scroll-item has-play"&gt;
+</code></pre>
+
+    <hr class="strich-zentriert">
+
+    <h2>Trennlinien</h2>
+
+    <pre><code>
+&lt;hr&gt;
+&lt;hr class="strich-links"&gt;
+&lt;hr class="strich-zentriert"&gt;
+</code></pre>
+
+    <hr>
+
+    <h2 id="dialoge">Dialogsystem</h2>
+
+    <pre><code>
+dialog-base
+dialog-base dialog-info
+dialog-base dialog-video
+dialog-base dialog-code
+</code></pre>
+
+    <h3>Zusätzliche Klassen</h3>
+
+    <pre><code>
+closeDialogBtn
+popup-video
+</code></pre>
+
+    <h3>Typische Verwendung</h3>
+
+    <ul>
+      <li>Informationsfenster</li>
+      <li>Video-Popups</li>
+      <li>p5.js-Projekte</li>
+      <li>Processing-Projekte</li>
+      <li>Webseiten in Iframes</li>
+    </ul>
+
+    <hr>
+
+    <h2>Avatar-System</h2>
+
+    <pre><code>
+avatar-widget-container avatar-bottom-left
+avatar-link-wrapper
+avatar-animation-holder
+</code></pre>
+
+    <hr>
+
+    <h2 id="katalog">Katalogsystem</h2>
+
+    <h3>Hauptstruktur</h3>
+
+    <pre><code>
+section.item
+item-details
+content-image
+item-images
+</code></pre>
+
+    <h3>Geeignet für</h3>
+
+    <ul>
+      <li>Pflanzenkataloge</li>
+      <li>Büchersammlungen</li>
+      <li>Filmkataloge</li>
+      <li>Modelle</li>
+      <li>Sammlungen</li>
+    </ul>
+
+    <hr>
+
+    <h2>Baustellenmarkierung</h2>
+
+    <pre><code>
+absperrband
+bau-text
+</code></pre>
+
+    <hr>
+
+    <h2 id="theme">Theme-System</h2>
+
+    <pre><code>
+&lt;html class="light"&gt;
+&lt;body class="spooky"&gt;
+</code></pre>
+
+    <ul>
+      <li>Dunkel (Standard)</li>
+      <li>Hell (light)</li>
+      <li>Spooky (body.spooky)</li>
+    </ul>
+
+    <hr>
+
+    <h2>Pflichtbestandteile jeder Seite</h2>
+
+    <ul>
+      <li>styles.css</li>
+      <li>Avatar-System</li>
+      <li>Theme-Schalter</li>
+      <li>Container</li>
+      <li>header-footer</li>
+      <li>alt-Texte für Bilder</li>
+      <li>loading="lazy"</li>
+      <li>Schließen-Button für Dialoge</li>
+      <li>clear-all nach Floats bei Bedarf</li>
+    </ul>
+
+    <div class="kastentext box-bl">
+      Dieses Dokument dient als kompakte Referenz aller in der KHZ-Vorlage verwendeten Formatklassen.
+    </div>
+
+    <div class="header-footer"></div>
+
+  </div>
+
+  <script>
+    // ----------------------------------------------------------------------
+    // Session- & Avatar-Link Logik
+    // ----------------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      const avatarLink = document.getElementById('avatar-link');
+
+      if (avatarLink) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const hatWeiterleitungParam = urlParams.get('weiterleitung') === 'ja';
+        const kamDirektVonIndexVoll = document.referrer.includes('index_voll.html');
+
+        if (hatWeiterleitungParam || kamDirektVonIndexVoll) {
+          sessionStorage.setItem('kommtVonIndexVoll', 'true');
+        }
+
+        const istAktiviertFuerSession = sessionStorage.getItem('kommtVonIndexVoll') === 'true';
+
+        if (istAktiviertFuerSession) {
+          avatarLink.href = "index_voll.html";
+        }
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // P5.js Avatar Sketch
+    // ----------------------------------------------------------------------
+    // Schalter für leichten Wechsel: true = Frosch-Grafik, false = ursprüngliche Avatar-Animation
+    const USE_FROG_AVATAR = true;
+    const FROG_IMAGE_SRC = 'frog_grn_transp.png';
+
+    const avatarSketch = (p) => {
+      let img;
+      let frogImg;
+      let blinkTimer = 0;
+      let pauseTimer = 0;
+      let isBlinking = false;
+      let doubleBlinkQueue = false;
+      let nextBlinkFrame = 200;
+
+      p.preload = () => {
+        if (USE_FROG_AVATAR) {
+          frogImg = p.loadImage(FROG_IMAGE_SRC);
+        } else {
+          img = p.loadImage('me.jpg');
+        }
+      };
+
+      p.setup = () => {
+        let canvas = p.createCanvas(350, 350);
+        canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
+      };
+
+      p.draw = () => {
+        p.clear();
+
+        if (USE_FROG_AVATAR) {
+          if (!frogImg) return;
+
+          // Sanftes Leuchten/Pulsieren (optional, leicht reversibel)
+          let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+          let w = p.width * pulse;
+          let h = p.height * pulse;
+          let x = (p.width - w) / 2;
+          let y = (p.height - h) / 2;
+
+          p.image(frogImg, x, y, w, h);
+          return;
+        }
+
+        // --- Ursprüngliche Animation (unverändert erhalten) ---
+        p.image(img, 0, 0, p.width, p.height);
+
+        if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
+          isBlinking = true;
+          blinkTimer = 10;
+          doubleBlinkQueue = p.random(1) < 0.1;
+          nextBlinkFrame = p.frameCount + p.floor(p.random(200, 250));
+        }
+
+        if (isBlinking) {
+          blinkEyes();
+          blinkTimer--;
+
+          if (blinkTimer <= 0) {
+            isBlinking = false;
+            if (doubleBlinkQueue) {
+              doubleBlinkQueue = false;
+              pauseTimer = 6;
+            }
+          }
+        }
+
+        if (pauseTimer > 0) {
+          pauseTimer--;
+          if (pauseTimer === 0) {
+            isBlinking = true;
+            blinkTimer = 10;
+          }
+        }
+
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
+        p.ellipse(175, 185, 170, 120);
+      };
+
+      function blinkEyes() {
+        p.push();
+        p.stroke(0);
+        p.strokeWeight(6);
+        p.fill(183, 189, 189);
+
+        p.ellipse(135, 115, 70, 70);
+        p.ellipse(205, 115, 75, 75);
+
+        p.strokeWeight(5);
+        p.line(130, 115, 174, 115);
+        p.line(176, 115, 220, 115);
+
+        p.pop();
+      }
+    };
+
+    new p5(avatarSketch);
+  </script>
+
+</body>
+</html>
