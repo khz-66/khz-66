@@ -88,8 +88,8 @@
             margin-bottom: 20px;
             text-align: left; /* Besser lesbar bei längeren Texten */
             hyphens: auto;
-    -webkit-hyphens: auto; /* Für Safari */
-    lang: de; /* WICHTIG: Der Browser muss wissen, dass es Deutsch ist! */
+            -webkit-hyphens: auto; /* Für Safari */
+            lang: de; /* WICHTIG: Der Browser muss wissen, dass es Deutsch ist! */
         }
         
         .text-center {
@@ -127,7 +127,7 @@
         }
 
         /* ==========================================================================
-           4. AVATAR WIDGET (STEUERUNG)
+           4. AVATAR WIDGET (STEUERUNG) & THEME-TOGGLE
            ========================================================================== */
         .avatar-widget-container {
             width: 120px;
@@ -161,44 +161,65 @@
         }
         
         /* Verhindert Unterstreichung und zeigt den Zeigefinger beim Avatar-Link */
-a.avatar-widget-container {
-    text-decoration: none;
-    cursor: pointer;
-}
+        a.avatar-widget-container {
+            text-decoration: none;
+            cursor: pointer;
+        }
 
-      .absperrband {
-    position: fixed;   
-    top: 1vh;          
-    left: 0;
-    width: 100%;       
-    height: 5vh;       
-    z-index: 9999;     
-    background: linear-gradient(
-        135deg,
-        #d32f2f, #d32f2f 25%,
-        #ffffff 25%, #ffffff 50%,
-        #d32f2f 50%, #d32f2f 75%,
-        #ffffff 75%, #ffffff 100%
-    );
-    background-size: 70px 70px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        button#theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10000;
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 12px 24px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
 
-.bau-text {
-    color: #ffffff;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    background-color: rgba(0, 0, 0, 0.75); 
-    padding: 2px 15px;
-    border-radius: 4px;
-    font-size: 2vh; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-        
+        button#theme-toggle:hover {
+            transform: scale(1.05);
+            background-color: #0056b3;
+        }
+
+        .absperrband {
+            position: fixed;   
+            top: 1vh;          
+            left: 0;
+            width: 100%;       
+            height: 5vh;       
+            z-index: 9999;     
+            background: linear-gradient(
+                135deg,
+                #d32f2f, #d32f2f 25%,
+                #ffffff 25%, #ffffff 50%,
+                #d32f2f 50%, #d32f2f 75%,
+                #ffffff 75%, #ffffff 100%
+            );
+            background-size: 70px 70px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bau-text {
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background-color: rgba(0, 0, 0, 0.75); 
+            padding: 2px 15px;
+            border-radius: 4px;
+            font-size: 2vh; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
     </style>
 
     <script src="p5.min.js"></script>
@@ -208,17 +229,97 @@ a.avatar-widget-container {
 
     <canvas id="bg-canvas" data-processing-sources="orbiter_bg.pde orbiter_class.pde"></canvas>
 
-        <div class="avatar-widget-container avatar-bottom-left">
+    <div class="avatar-widget-container avatar-bottom-left">
         <a href="index.html" id="avatar-link" class="avatar-link-wrapper" style="display: block;">
             <div id="avatar-animation-holder"></div>
         </a>
     </div>
 
+    <button id="theme-toggle">Modus wechseln</button>
+
+    <script>
+        const button = document.getElementById('theme-toggle');
+        const modes = ['dark', 'light', 'spooky'];
+        let currentModeIndex = 0;
+
+        if (document.documentElement.classList.contains('light')) {
+            currentModeIndex = 1;
+        } else if (document.body.classList.contains('spooky')) {
+            currentModeIndex = 2;
+        }
+
+        // Pro Modus zwei Varianten ('a' oder 'b') wählbar:
+        // Light: 'me' (me.jpg mit Blinzeln) / 'frog' (frog.png mit Pulsieren)
+        // Dark:  'mered' (mered.jpg mit Blinzeln) / 'frog2' (frog2.png mit Pulsieren)
+        // Spooky:'him' (him.jpg mit Farbwechsel) / 'frog3' (frog3.png mit Pulsieren)
+        const AVATAR_CONFIG = {
+            light:  { variant: 'frog',  meSrc: 'me.jpg',    frogSrc: 'frog_grn_transp.png' },
+            dark:   { variant: 'frog2', meSrc: 'mered.jpg', frogSrc: 'frog_accor_transp.png' },
+            spooky: { variant: 'frog3', meSrc: 'him.jpg',   frogSrc: 'frog_glow_transp.png' }
+        };
+
+        const FROG_VARIANTS = ['frog', 'frog2', 'frog3'];
+
+        // Globale Variablen für die p5-Instanzen zur Steuerung im Button-Event
+        let currentP5Instance = null;
+
+        function getActiveAvatarMode(mode) {
+            if (mode) return mode;
+            if (document.body.classList.contains('spooky')) return 'spooky';
+            if (document.documentElement.classList.contains('light')) return 'light';
+            return 'dark';
+        }
+
+        function switchAvatarAnimation(mode) {
+            const activeMode = getActiveAvatarMode(mode);
+            const cfg = AVATAR_CONFIG[activeMode] || AVATAR_CONFIG.dark;
+            const isFrog = FROG_VARIANTS.includes(cfg.variant);
+
+            // Bestehende Animation sauber entfernen
+            if (currentP5Instance) {
+                currentP5Instance.remove();
+                currentP5Instance = null;
+            }
+            
+            // Animations-Holder leeren (sichert sauberen Wechsel)
+            const holder = document.getElementById('avatar-animation-holder');
+            if (holder) holder.innerHTML = '';
+
+            if (isFrog) {
+                currentP5Instance = new p5((p) => createFrogSketch(p, cfg.frogSrc));
+            } else if (activeMode === 'spooky') {
+                currentP5Instance = new p5((p) => createHypnoSketch(p, cfg.meSrc));
+            } else {
+                currentP5Instance = new p5((p) => createBlinkSketch(p, cfg.meSrc));
+            }
+        }
+
+        button.addEventListener('click', () => {
+            currentModeIndex = (currentModeIndex + 1) % modes.length;
+            const currentMode = modes[currentModeIndex];
+
+            document.documentElement.classList.remove('light');
+            document.body.classList.remove('spooky');
+
+            if (currentMode === 'light') {
+                document.documentElement.classList.add('light');
+                button.textContent = "Modus: Hell";
+            } else if (currentMode === 'spooky') {
+                document.body.classList.add('spooky');
+                button.textContent = "Modus: Spooky";
+            } else {
+                button.textContent = "Modus: Dunkel";
+            }
+
+            // Trigger den visuellen Animationswechsel
+            switchAvatarAnimation(currentMode);
+        });
+    </script>
 
     <div class="container">
 
         <div class="absperrband">
-        <span class="bau-text">Under Construction</span>
+            <span class="bau-text">Under Construction</span>
         </div>
       
         <h1>Lektüre, Filme und Musik</h1>
@@ -233,139 +334,235 @@ a.avatar-widget-container {
         <h3>Oblong-Fitz-Oblong, der kleine dicke Ritter</h3>
         <img src="oblong.png" alt="Beispiel Bild" class="content-image" onerror="this.style.display='none';">
         
-        
         <img src="bonzo.jpg" alt="Beispiel Bild" class="content-image" onerror="this.style.display='none';">
 
-<hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
+        <hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
 
-<h2>Filme</h2>
+        <h2>Filme</h2>
 
         <p>Du kannst jederzeit weitere Abschnitte mit Bildern füllen und externe <a href="https://khz-66.github.io/processing.js/" target="_blank">Links verknüpfen</a>.</p>
        
-       <hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
+        <hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
        
-       <h2>Musik</h2>
+        <h2>Musik</h2>
        
-       
-       <hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
+        <hr style="border: 0; height: 1px; background: #333; margin: 40px 0;">
         
         <p class="subtext text-center">Projekt-Start: Sommer 2026</p>
     </div>
 
     <script>
-      
-      document.addEventListener("DOMContentLoaded", () => {
-    const avatarLink = document.getElementById('avatar-link');
-    
-    if (avatarLink) {
-        // 1. Prüfen, ob der URL-Parameter gesetzt ist ODER ob der direkte Referrer index_voll.html ist
-        const urlParams = new URLSearchParams(window.location.search);
-        const hatWeiterleitungParam = urlParams.get('weiterleitung') === 'ja';
-        const kamDirektVonIndexVoll = document.referrer.includes('index_voll.html');
+        document.addEventListener("DOMContentLoaded", () => {
+            const avatarLink = document.getElementById('avatar-link');
+            
+            if (avatarLink) {
+                // 1. Prüfen, ob der URL-Parameter gesetzt ist ODER ob der direkte Referrer index_voll.html ist
+                const urlParams = new URLSearchParams(window.location.search);
+                const hatWeiterleitungParam = urlParams.get('weiterleitung') === 'ja';
+                const kamDirektVonIndexVoll = document.referrer.includes('index_voll.html');
 
-        // 2. Wenn eins von beiden zutrifft, merken wir uns das für die gesamte Session
-        if (hatWeiterleitungParam || kamDirektVonIndexVoll) {
-            sessionStorage.setItem('kommtVonIndexVoll', 'true');
+                // 2. Wenn eins von beiden zutrifft, merken wir uns das für die gesamte Session
+                if (hatWeiterleitungParam || kamDirektVonIndexVoll) {
+                    sessionStorage.setItem('kommtVonIndexVoll', 'true');
+                }
+
+                // 3. Jetzt prüfen wir: Ist das session-Flag gesetzt? (Egal ob jetzt gerade oder von einer Seite zuvor)
+                const istAktiviertFuerSession = sessionStorage.getItem('kommtVonIndexVoll') === 'true';
+
+                // Wenn ja, Link auf index_voll.html umbiegen
+                if (istAktiviertFuerSession) {
+                    avatarLink.href = "index_voll.html";
+                }
+            }
+
+            // Initialisiert den richtigen Avatar beim ersten Laden der Seite
+            switchAvatarAnimation();
+        });
+
+        // --- FROG-VARIANTE (frog.png / frog2.png / frog3.png) ---
+        function createFrogSketch(p, imageSrc) {
+            let frogImg;
+
+            p.preload = () => {
+                frogImg = p.loadImage(imageSrc);
+            };
+
+            p.setup = () => {
+                let canvas = p.createCanvas(350, 350);
+                canvas.parent('avatar-animation-holder');
+                p.imageMode(p.CORNER);
+            };
+
+            p.draw = () => {
+                p.clear();
+                if (!frogImg) return;
+
+                let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+                let w = p.width * pulse;
+                let h = p.height * pulse;
+                let x = (p.width - w) / 2;
+                let y = (p.height - h) / 2;
+
+                p.image(frogImg, x, y, w, h);
+            };
         }
 
-        // 3. Jetzt prüfen wir: Ist das session-Flag gesetzt? (Egal ob jetzt gerade oder von einer Seite zuvor)
-        const istAktiviertFuerSession = sessionStorage.getItem('kommtVonIndexVoll') === 'true';
+        // --- ME-VARIANTE MIT BLINZELN (me.jpg / mered.jpg) ---
+        function createBlinkSketch(p, imageSrc) {
+            let img;
+            let blinkTimer = 0;
+            let pauseTimer = 0;       
+            let isBlinking = false;
+            let doubleBlinkQueue = false; 
+            let nextBlinkFrame = 200;     
 
-        // Wenn ja, Link auf index_voll.html umbiegen
-        if (istAktiviertFuerSession) {
-            avatarLink.href = "index_voll.html";
+            p.preload = () => {
+                img = p.loadImage(imageSrc); 
+            };
+
+            p.setup = () => {
+                let canvas = p.createCanvas(350, 350);
+                canvas.parent('avatar-animation-holder');
+                p.imageMode(p.CORNER);
+            };
+
+            p.draw = () => {
+                p.clear();
+                if (!img) return;
+                p.image(img, 0, 0, p.width, p.height);
+
+                if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
+                    isBlinking = true;
+                    blinkTimer = 10; 
+                    doubleBlinkQueue = p.random(1) < 0.1; 
+                    nextBlinkFrame = p.frameCount + p.floor(p.random(200, 250));
+                }
+
+                if (isBlinking) {
+                    blinkEyes();
+                    blinkTimer--;
+                    
+                    if (blinkTimer <= 0) {
+                        isBlinking = false;
+                        if (doubleBlinkQueue) {
+                            doubleBlinkQueue = false; 
+                            pauseTimer = 6; 
+                        }
+                    }
+                }
+            
+                if (pauseTimer > 0) {
+                    pauseTimer--;
+                    if (pauseTimer === 0) {
+                        isBlinking = true;
+                        blinkTimer = 10;
+                    }
+                }
+               
+                // Brille / Hintergrundelemente des Avatars
+                p.stroke(0);          
+                p.strokeWeight(6);    
+                p.fill(183, 189, 189);          
+                p.ellipse(175, 185, 170, 120);
+            };
+
+            function blinkEyes() {
+                p.push(); 
+                p.stroke(0);          
+                p.strokeWeight(6);    
+                p.fill(183, 189, 189);          
+
+                p.ellipse(135, 115, 70, 70); 
+                p.ellipse(205, 115, 75, 75); 
+
+                p.strokeWeight(5);
+                p.line(130, 115, 174, 115); 
+                p.line(176, 115, 220, 115); 
+                p.pop(); 
+            }
         }
-    }
-});
 
+        // --- SPOOKY ME-VARIANTE (him.jpg) ---
+        function createHypnoSketch(p, imageSrc) {
+            let img;
+            let cBlue, cGreen, cYellow;
+            const CYCLE_DURATION = 1500; 
+            const THRESHOLD = 60; 
 
-      
-    const avatarSketch = (p) => {
-  let img;
-  let blinkTimer = 0;
-  let pauseTimer = 0;       // NEU: Timer für die Pause zwischen den Blinzlern
-  let isBlinking = false;
-  let doubleBlinkQueue = false; 
-  let nextBlinkFrame = 200;     
+            p.preload = () => {
+                img = p.loadImage(imageSrc); 
+            };
 
-  p.preload = () => {
-    img = p.loadImage('me.jpg'); 
-  };
+            p.setup = () => {
+                let canvas = p.createCanvas(350, 350);
+                canvas.parent('avatar-animation-holder');
+                
+                cBlue = p.color(0, 162, 232);
+                cGreen = p.color(0, 255, 0);
+                cYellow = p.color(255, 255, 0);
+                p.frameRate(60);
+            };
 
-  p.setup = () => {
-    let canvas = p.createCanvas(350, 350);
-    canvas.parent('avatar-animation-holder');
-  };
+            p.draw = () => {
+                p.clear();
+                if (!img) return;
 
-  p.draw = () => {
-    p.clear();
-    p.image(img, 0, 0, p.width, p.height);
+                let progress = (p.millis() % CYCLE_DURATION) / CYCLE_DURATION;
+                let virtualPhase = progress * 3;
+                let currentPhase = p.floor(virtualPhase); 
+                let amt = virtualPhase % 1;             
 
-    // Wenn der Ziel-Frame erreicht ist und gerade absolut gar nichts passiert
-    if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
-      isBlinking = true;
-      blinkTimer = 10; 
-      
-      // Zu 10% Wahrscheinlichkeit folgt ein Doppelblinzeln
-      doubleBlinkQueue = p.random(1) < 0.1; 
-      
-      // Nächstes Standard-Intervall festlegen
-      nextBlinkFrame = p.frameCount + p.floor(p.random(200, 250));
-    }
+                let smoothAmt = (1 - p.cos(amt * p.PI)) / 2;
+                let currentInnerColor, currentOuterColor;
 
-    // 1. Logik für das Blinzeln (geschlossene Augen)
-    if (isBlinking) {
-      blinkEyes();
-      blinkTimer--;
-      
-      if (blinkTimer <= 0) {
-        isBlinking = false;
-        
-        // Wenn ein Doppelblinzeln ansteht, aktivieren wir die Pause
-        if (doubleBlinkQueue) {
-          doubleBlinkQueue = false; 
-          pauseTimer = 6; // 6 Frames lang bleiben die Augen jetzt offen
+                if (currentPhase === 0) {
+                    currentInnerColor = p.lerpColor(cBlue, cYellow, smoothAmt);
+                    currentOuterColor = p.lerpColor(cGreen, cBlue, smoothAmt);
+                } else if (currentPhase === 1) {
+                    currentInnerColor = p.lerpColor(cYellow, cGreen, smoothAmt);
+                    currentOuterColor = p.lerpColor(cBlue, cYellow, smoothAmt);
+                } else {
+                    currentInnerColor = p.lerpColor(cGreen, cBlue, smoothAmt);
+                    currentOuterColor = p.lerpColor(cYellow, cGreen, smoothAmt);
+                }
+
+                let currentImg = img.get();
+                currentImg.loadPixels();
+
+                let targetInnerR = p.red(currentInnerColor);
+                let targetInnerG = p.green(currentInnerColor);
+                let targetInnerB = p.blue(currentInnerColor);
+
+                let targetOuterR = p.red(currentOuterColor);
+                let targetOuterG = p.green(currentOuterColor);
+                let targetOuterB = p.blue(currentOuterColor);
+
+                for (let i = 0; i < currentImg.pixels.length; i += 4) {
+                    let r = currentImg.pixels[i];
+                    let g = currentImg.pixels[i + 1];
+                    let b = currentImg.pixels[i + 2];
+
+                    if (colorMatch(r, g, b, 0, 162, 232)) {
+                        currentImg.pixels[i]     = targetInnerR;
+                        currentImg.pixels[i + 1] = targetInnerG;
+                        currentImg.pixels[i + 2] = targetInnerB;
+                    }
+                    else if (colorMatch(r, g, b, 0, 255, 0)) {
+                        currentImg.pixels[i]     = targetOuterR;
+                        currentImg.pixels[i + 1] = targetOuterG;
+                        currentImg.pixels[i + 2] = targetOuterB;
+                    }
+                }
+
+                currentImg.updatePixels();
+                p.image(currentImg, 0, 0, p.width, p.height);
+            };
+
+            function colorMatch(r, g, b, tr, tg, tb) {
+                let d = p.dist(r, g, b, tr, tg, tb);
+                return d < THRESHOLD;
+            }
         }
-      }
-    }
-    
-    // 2. Logik für die Pause (Augen offen, Timer läuft ab)
-    if (pauseTimer > 0) {
-      pauseTimer--;
-      // Wenn die Pause vorbei ist, wird das zweite Blinzeln ausgelöst
-      if (pauseTimer === 0) {
-        isBlinking = true;
-        blinkTimer = 10;
-      }
-    }
-       
-    // Brille / Hintergrundelemente des Avatars
-    p.stroke(0);          
-    p.strokeWeight(6);    
-    p.fill(183, 189, 189);          
-    p.ellipse(175, 185, 170, 120);
-  };
-
-  function blinkEyes() {
-    p.push(); 
-    p.stroke(0);          
-    p.strokeWeight(6);    
-    p.fill(183, 189, 189);          
-
-    p.ellipse(135, 115, 70, 70); 
-    p.ellipse(205, 115, 75, 75); 
-
-    p.strokeWeight(5);
-    p.line(130, 115, 174, 115); 
-    p.line(176, 115, 220, 115); 
-
-    p.pop(); 
-  }
-};
-
-new p5(avatarSketch);
-
-
     </script>
 
 </body>

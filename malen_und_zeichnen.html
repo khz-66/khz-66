@@ -31,6 +31,54 @@
 
     if (document.documentElement.classList.contains('light')) {
         currentModeIndex = 1;
+    } else if (document.body.classList.contains('spooky')) {
+        currentModeIndex = 2;
+    }
+
+    // Pro Modus zwei Varianten ('a' oder 'b') wählbar:
+    // Light: 'me' (me.jpg mit Blinzeln) / 'frog' (frog.png mit Pulsieren)
+    // Dark:  'mered' (mered.jpg mit Blinzeln) / 'frog2' (frog2.png mit Pulsieren)
+    // Spooky:'him' (him.jpg mit Farbwechsel) / 'frog3' (frog3.png mit Pulsieren)
+    const AVATAR_CONFIG = {
+      light:  { variant: 'frog',  meSrc: 'me.jpg',    frogSrc: 'frog_grn_transp.png' },
+      dark:   { variant: 'frog2', meSrc: 'mered.jpg', frogSrc: 'frog_accor_transp.png' },
+      spooky: { variant: 'frog3', meSrc: 'him.jpg',   frogSrc: 'frog_glow_transp.png' }
+    };
+
+    const FROG_VARIANTS = ['frog', 'frog2', 'frog3'];
+
+    // Globale Variablen für die p5-Instanzen zur Steuerung im Button-Event
+    let currentP5Instance = null;
+
+    function getActiveAvatarMode(mode) {
+      if (mode) return mode;
+      if (document.body.classList.contains('spooky')) return 'spooky';
+      if (document.documentElement.classList.contains('light')) return 'light';
+      return 'dark';
+    }
+
+    function switchAvatarAnimation(mode) {
+      const activeMode = getActiveAvatarMode(mode);
+      const cfg = AVATAR_CONFIG[activeMode] || AVATAR_CONFIG.dark;
+      const isFrog = FROG_VARIANTS.includes(cfg.variant);
+
+      // Bestehende Animation sauber entfernen
+      if (currentP5Instance) {
+        currentP5Instance.remove();
+        currentP5Instance = null;
+      }
+      
+      // Animations-Holder leeren (sichert sauberen Wechsel)
+      const holder = document.getElementById('avatar-animation-holder');
+      if (holder) holder.innerHTML = '';
+
+      if (isFrog) {
+        currentP5Instance = new p5((p) => createFrogSketch(p, cfg.frogSrc));
+      } else if (activeMode === 'spooky') {
+        currentP5Instance = new p5((p) => createHypnoSketch(p, cfg.meSrc));
+      } else {
+        currentP5Instance = new p5((p) => createBlinkSketch(p, cfg.meSrc));
+      }
     }
 
     button.addEventListener('click', () => {
@@ -49,6 +97,9 @@
         } else {
             button.textContent = "Modus: Dunkel";
         }
+
+        // Trigger den visuellen Animationswechsel
+        switchAvatarAnimation(currentMode);
     });
   </script>
   
@@ -305,9 +356,41 @@
             avatarLink.href = "index_voll.html";
         }
       }
+
+      // Initialisiert den richtigen Avatar beim ersten Laden der Seite
+      switchAvatarAnimation();
     });
 
-    const avatarSketch = (p) => {
+    // --- FROG-VARIANTE (frog.png / frog2.png / frog3.png) ---
+    function createFrogSketch(p, imageSrc) {
+      let frogImg;
+
+      p.preload = () => {
+        frogImg = p.loadImage(imageSrc);
+      };
+
+      p.setup = () => {
+        let canvas = p.createCanvas(350, 350);
+        canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
+      };
+
+      p.draw = () => {
+        p.clear();
+        if (!frogImg) return;
+
+        let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+        let w = p.width * pulse;
+        let h = p.height * pulse;
+        let x = (p.width - w) / 2;
+        let y = (p.height - h) / 2;
+
+        p.image(frogImg, x, y, w, h);
+      };
+    }
+
+    // --- ME-VARIANTE MIT BLINZELN (me.jpg / mered.jpg) ---
+    function createBlinkSketch(p, imageSrc) {
       let img;
       let blinkTimer = 0;
       let pauseTimer = 0;       
@@ -316,16 +399,18 @@
       let nextBlinkFrame = 200;     
 
       p.preload = () => {
-        img = p.loadImage('me.jpg'); 
+        img = p.loadImage(imageSrc); 
       };
 
       p.setup = () => {
         let canvas = p.createCanvas(350, 350);
         canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
       };
 
       p.draw = () => {
         p.clear();
+        if (!img) return;
         p.image(img, 0, 0, p.width, p.height);
 
         if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
@@ -377,9 +462,89 @@
         p.line(176, 115, 220, 115); 
         p.pop(); 
       }
-    };
+    }
 
-    new p5(avatarSketch);
+    // --- SPOOKY ME-VARIANTE (him.jpg) ---
+    function createHypnoSketch(p, imageSrc) {
+      let img;
+      let cBlue, cGreen, cYellow;
+      const CYCLE_DURATION = 1500; 
+      const THRESHOLD = 60; 
+
+      p.preload = () => {
+        img = p.loadImage(imageSrc); 
+      };
+
+      p.setup = () => {
+        let canvas = p.createCanvas(350, 350);
+        canvas.parent('avatar-animation-holder');
+        
+        cBlue = p.color(0, 162, 232);
+        cGreen = p.color(0, 255, 0);
+        cYellow = p.color(255, 255, 0);
+        p.frameRate(60);
+      };
+
+      p.draw = () => {
+        p.clear();
+        if (!img) return;
+
+        let progress = (p.millis() % CYCLE_DURATION) / CYCLE_DURATION;
+        let virtualPhase = progress * 3;
+        let currentPhase = p.floor(virtualPhase); 
+        let amt = virtualPhase % 1;             
+
+        let smoothAmt = (1 - p.cos(amt * p.PI)) / 2;
+        let currentInnerColor, currentOuterColor;
+
+        if (currentPhase === 0) {
+            currentInnerColor = p.lerpColor(cBlue, cYellow, smoothAmt);
+            currentOuterColor = p.lerpColor(cGreen, cBlue, smoothAmt);
+        } else if (currentPhase === 1) {
+            currentInnerColor = p.lerpColor(cYellow, cGreen, smoothAmt);
+            currentOuterColor = p.lerpColor(cBlue, cYellow, smoothAmt);
+        } else {
+            currentInnerColor = p.lerpColor(cGreen, cBlue, smoothAmt);
+            currentOuterColor = p.lerpColor(cYellow, cGreen, smoothAmt);
+        }
+
+        let currentImg = img.get();
+        currentImg.loadPixels();
+
+        let targetInnerR = p.red(currentInnerColor);
+        let targetInnerG = p.green(currentInnerColor);
+        let targetInnerB = p.blue(currentInnerColor);
+
+        let targetOuterR = p.red(currentOuterColor);
+        let targetOuterG = p.green(currentOuterColor);
+        let targetOuterB = p.blue(currentOuterColor);
+
+        for (let i = 0; i < currentImg.pixels.length; i += 4) {
+            let r = currentImg.pixels[i];
+            let g = currentImg.pixels[i + 1];
+            let b = currentImg.pixels[i + 2];
+
+            if (colorMatch(r, g, b, 0, 162, 232)) {
+                currentImg.pixels[i]     = targetInnerR;
+                currentImg.pixels[i + 1] = targetInnerG;
+                currentImg.pixels[i + 2] = targetInnerB;
+            }
+            else if (colorMatch(r, g, b, 0, 255, 0)) {
+                currentImg.pixels[i]     = targetOuterR;
+                currentImg.pixels[i + 1] = targetOuterG;
+                currentImg.pixels[i + 2] = targetOuterB;
+            }
+        }
+
+        currentImg.updatePixels();
+        p.image(currentImg, 0, 0, p.width, p.height);
+      };
+
+      function colorMatch(r, g, b, tr, tg, tb) {
+          let d = p.dist(r, g, b, tr, tg, tb);
+          return d < THRESHOLD;
+      }
+    }
 
     // ----------------------------------------------------------------------
     // Universelle Dialog Logik (optimiert für Event-Abfangung)
