@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Title</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://khz-66.github.io/css/styles.css">
   <script src="p5.min.js"></script>
 </head>
 
@@ -25,12 +25,37 @@
 
     if (document.documentElement.classList.contains('light')) {
         currentModeIndex = 1;
+    } else if (document.body.classList.contains('spooky')) {
+        currentModeIndex = 2;
     }
+
+    // Pro Modus zwei Varianten ('a' oder 'b') wählbar:
+    // Light: 'me' (me.jpg mit Blinzeln) / 'frog' (frog.png mit Pulsieren)
+    // Dark:  'mered' (mered.jpg mit Blinzeln) / 'frog2' (frog2.png mit Pulsieren)
+    // Spooky:'him' (him.jpg mit Farbwechsel) / 'frog3' (frog3.png mit Pulsieren)
+    const AVATAR_CONFIG = {
+      light:  { variant: 'frog',  meSrc: 'me.jpg',    frogSrc: 'frog_grn_transp.png' },
+      dark:   { variant: 'frog2', meSrc: 'mered.jpg', frogSrc: 'frog_accor_transp.png' },
+      spooky: { variant: 'frog3', meSrc: 'him.jpg',   frogSrc: 'frog_glow_transp.png' }
+    };
+
+    const FROG_VARIANTS = ['frog', 'frog2', 'frog3'];
 
     // Globale Variablen für die p5-Instanzen zur Steuerung im Button-Event
     let currentP5Instance = null;
 
+    function getActiveAvatarMode(mode) {
+      if (mode) return mode;
+      if (document.body.classList.contains('spooky')) return 'spooky';
+      if (document.documentElement.classList.contains('light')) return 'light';
+      return 'dark';
+    }
+
     function switchAvatarAnimation(mode) {
+      const activeMode = getActiveAvatarMode(mode);
+      const cfg = AVATAR_CONFIG[activeMode] || AVATAR_CONFIG.dark;
+      const isFrog = FROG_VARIANTS.includes(cfg.variant);
+
       // Bestehende Animation sauber entfernen
       if (currentP5Instance) {
         currentP5Instance.remove();
@@ -41,11 +66,12 @@
       const holder = document.getElementById('avatar-animation-holder');
       if (holder) holder.innerHTML = '';
 
-      // Je nach Modus die passende Animation starten
-      if (mode === 'spooky') {
-        currentP5Instance = new p5(hypnoBlackSketch);
+      if (isFrog) {
+        currentP5Instance = new p5((p) => createFrogSketch(p, cfg.frogSrc));
+      } else if (activeMode === 'spooky') {
+        currentP5Instance = new p5((p) => createHypnoSketch(p, cfg.meSrc));
       } else {
-        currentP5Instance = new p5(avatarSketch);
+        currentP5Instance = new p5((p) => createBlinkSketch(p, cfg.meSrc));
       }
     }
 
@@ -252,12 +278,12 @@
     </dialog>
 
     <dialog id="orbiterDialog" class="dialog-base dialog-code">
-      <button type="button" class="closeDialogBtn">&times;</button>
+      <button type="button" id="closeOrbiterBtn" class="closeDialogBtn">&times;</button>
       <iframe id="orbiterFrame" style="width: 100%; height: calc(100% - 40px); border: none;"></iframe>
     </dialog>
 
     <dialog id="puzzleDialog" class="dialog-base dialog-code">
-      <button type="button" class="closeDialogBtn">&times;</button>
+      <button type="button" id="closePuzzleBtn" class="closeDialogBtn">&times;</button>
       <iframe id="puzzleFrame" style="width: 100%; height: calc(100% - 40px); border: none;"></iframe>
     </dialog>
 
@@ -333,7 +359,7 @@
     </section>
 
     <hr>
-    <p class="subtext-or text-center">Sommer 2026</p>
+    <p class="subtext-or text-center">Dezember 2026</p>
   
     <div class="header-footer"></div>
   </div>
@@ -357,12 +383,39 @@
       }
 
       // Initialisiert den richtigen Avatar beim ersten Laden der Seite
-      const initialMode = document.body.classList.contains('spooky') ? 'spooky' : (document.documentElement.classList.contains('light') ? 'light' : 'dark');
-      switchAvatarAnimation(initialMode);
+      switchAvatarAnimation();
     });
 
-    // --- ANIMATION 1: Standard-Avatar (Instanzmodus) ---
-    const avatarSketch = (p) => {
+    // --- FROG-VARIANTE (frog.png / frog2.png / frog3.png) ---
+    function createFrogSketch(p, imageSrc) {
+      let frogImg;
+
+      p.preload = () => {
+        frogImg = p.loadImage(imageSrc);
+      };
+
+      p.setup = () => {
+        let canvas = p.createCanvas(350, 350);
+        canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
+      };
+
+      p.draw = () => {
+        p.clear();
+        if (!frogImg) return;
+
+        let pulse = 1 + 0.02 * p.sin(p.frameCount * 0.05);
+        let w = p.width * pulse;
+        let h = p.height * pulse;
+        let x = (p.width - w) / 2;
+        let y = (p.height - h) / 2;
+
+        p.image(frogImg, x, y, w, h);
+      };
+    }
+
+    // --- ME-VARIANTE MIT BLINZELN (me.jpg / mered.jpg) ---
+    function createBlinkSketch(p, imageSrc) {
       let img;
       let blinkTimer = 0;
       let pauseTimer = 0;       
@@ -371,16 +424,18 @@
       let nextBlinkFrame = 200;     
 
       p.preload = () => {
-        img = p.loadImage('me.jpg'); 
+        img = p.loadImage(imageSrc); 
       };
 
       p.setup = () => {
         let canvas = p.createCanvas(350, 350);
         canvas.parent('avatar-animation-holder');
+        p.imageMode(p.CORNER);
       };
 
       p.draw = () => {
         p.clear();
+        if (!img) return;
         p.image(img, 0, 0, p.width, p.height);
 
         if (p.frameCount >= nextBlinkFrame && !isBlinking && pauseTimer <= 0) {
@@ -431,17 +486,17 @@
         p.line(176, 115, 220, 115); 
         p.pop(); 
       }
-    };
+    }
 
-    // --- ANIMATION 2: Hypno Black Avatar (Instanzmodus) ---
-    const hypnoBlackSketch = (p) => {
+    // --- SPOOKY ME-VARIANTE (him.jpg) ---
+    function createHypnoSketch(p, imageSrc) {
       let img;
       let cBlue, cGreen, cYellow;
       const CYCLE_DURATION = 1500; 
       const THRESHOLD = 60; 
 
       p.preload = () => {
-        img = p.loadImage('him.jpg'); 
+        img = p.loadImage(imageSrc); 
       };
 
       p.setup = () => {
@@ -456,6 +511,7 @@
 
       p.draw = () => {
         p.clear();
+        if (!img) return;
 
         let progress = (p.millis() % CYCLE_DURATION) / CYCLE_DURATION;
         let virtualPhase = progress * 3;
@@ -512,7 +568,7 @@
           let d = p.dist(r, g, b, tr, tg, tb);
           return d < THRESHOLD;
       }
-    };
+    }
 
     // ----------------------------------------------------------------------
     // Universelle Dialog Logik
